@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: 12345
       POSTGRES_DB: flood_monitoring
     ports:
       - "5433:5432"
@@ -37,7 +37,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@database:5432/flood_monitoring
+      DATABASE_URL: postgresql+psycopg://postgres:12345@database:5432/flood_monitoring
       REDIS_URL: redis://redis:6379/0
     volumes:
       - ./backend:/app
@@ -61,7 +61,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@database:5432/flood_monitoring
+      DATABASE_URL: postgresql+psycopg://postgres:12345@database:5432/flood_monitoring
       REDIS_URL: redis://redis:6379/0
     volumes:
       - ./backend:/app

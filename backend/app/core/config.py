@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
     algorithm: str = "HS256"
 
-    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/flood_monitoring"
+    database_url: str = "postgresql+psycopg://postgres:12345@localhost:5432/flood_monitoring"
     redis_url: str = "redis://localhost:6379/0"
 
     cors_origins: str = "http://localhost:5173"
